@@ -42,6 +42,13 @@ Per-deployment (network-wide, from `subgraphDeployment` — deduped across all t
 | `subgraph_signalled_grt` | curation signal on the deployment (drives the indexing-reward split) |
 | `subgraph_name_info` | `deployment → display name` (value `1`) |
 
+Operator gas (only when `OPERATORS` is set; read with `eth_getBalance` on `POI_RPC_URL`):
+
+| Metric | Meaning |
+|---|---|
+| `indexer_operator_balance_eth` | Arbitrum One ETH balance of the indexer's agent operator (labels `indexer`, `indexer_name`, `operator`) |
+| `subgraphs_network_exporter_gas_up` / `_gas_last_success_seconds` | 1 when the last balance read succeeded / its Unix time |
+
 Liveness: `subgraphs_network_exporter_up`, `_last_refresh_seconds`, `_indexers_tracked`,
 `_deployments_tracked` (plus `indexer_stake_exporter_up` for backward-compat).
 
@@ -58,6 +65,8 @@ All via env (see `.env.example`); everything has a default.
 | `REFRESH_SECONDS` | `60` | stake/allocation/signal poll |
 | `NAME_REFRESH_SECONDS` | `1800` | display-name poll (names change rarely) |
 | `PORT` | `9400` | HTTP listen port |
+| `POI_RPC_URL` | public Arbitrum One RPC | read for the live `maxPOIStaleness` and, with `OPERATORS`, operator balances; must be chain 42161 |
+| `OPERATORS` | empty | `indexer=operator` pairs, comma-separated: the agent operator wallets whose ETH balance is exported. List only the operator each agent signs with |
 
 ## Indexer names (`indexers.json`)
 
